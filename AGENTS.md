@@ -1,5 +1,33 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# MANGO — Interactive Presentation
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+## Tech Stack
+- React 19
+- Vite 6
+- TypeScript
+- TailwindCSS 3
+- Framer Motion 11
+- GSAP 3 (ScrollTrigger)
+- Lenis Scroll
+- Lucide React
+
+## Commands
+- `npm run dev` — Development server
+- `npm run build` — TypeScript check + production build
+- `npm run preview` — Preview production build
+- `npm run deploy` — Build and deploy to GitHub Pages
+
+## Project Structure
+```
+src/
+  components/  — Reusable UI components
+  sections/    — Page sections (each = one "slide")
+  hooks/       — Custom React hooks
+  animations/  — GSAP animation configs
+  data/        — Static content
+  styles/      — Global styles (Tailwind)
+  types/       — TypeScript types/interfaces
+  utils/       — Utility functions
+```
+
+## Build Output
+Static site in `dist/`, ready for GitHub Pages.

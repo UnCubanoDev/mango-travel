@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-near-black/10 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-near-black/20;
+  }
+
+  html {
+    scroll-behavior: auto;
+    background-color: #ffffff;
+  }
+
+  body {
+    @apply bg-white text-near-black font-sans;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-primary/15 text-near-black;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/70 backdrop-blur-2xl border border-white/30 shadow-sm shadow-black/[0.02];
+  }
+
+  .glass-dark {
+    @apply bg-dark/30 backdrop-blur-2xl border border-white/10 shadow-lg shadow-black/10;
+  }
+
+  .glass-card {
+    @apply bg-white/50 backdrop-blur-xl border border-near-black/[0.04] shadow-sm shadow-black/[0.02]
+           hover:bg-white/70 hover:shadow-md hover:shadow-black/[0.04] hover:border-near-black/[0.06]
+           transition-all duration-500;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-accent to-primary/80 bg-clip-text text-transparent;
+  }
+
+  .text-gradient-subtle {
+    @apply bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent;
+  }
+
+  .section-heading {
+    @apply text-[2.5rem] sm:text-5xl md:text-7xl lg:text-8xl font-display font-bold tracking-tight leading-[1.05];
+  }
+
+  .section-sub {
+    @apply text-base md:text-lg lg:text-xl text-near-black/40 max-w-xl mx-auto font-light;
+  }
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
