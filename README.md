@@ -6,4 +6,4 @@ Micrositio de presentación interactiva construido para comunicar una visión �
 
 Hecho con React, Vite, TypeScript, TailwindCSS, Framer Motion, GSAP y Lenis.
 
-[Ver en vivo](https://raulmar2021.github.io/mango-travel/)
+[Ver en vivo](https://uncubanodev.github.io/mango-travel/)

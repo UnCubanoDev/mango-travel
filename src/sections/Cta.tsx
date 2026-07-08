@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion'
+import { useNavigate } from 'react-router-dom'
 import Button from '@/components/Button'
 import { CTA_TEXT, CTA_IMAGE } from '@/data/content'
 
 export default function Cta() {
+  const navigate = useNavigate()
+
   return (
     <section
       id="cta"
@@ -39,6 +42,7 @@ export default function Cta() {
         </motion.p>
 
         <motion.div
+          className="flex flex-col sm:flex-row items-center justify-center gap-4"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -51,6 +55,14 @@ export default function Cta() {
             className="text-base md:text-lg px-10 md:px-14 py-4 md:py-5 rounded-full shadow-xl hover:shadow-2xl"
           >
             Hablemos
+          </Button>
+          <Button
+            variant="ghost"
+            size="lg"
+            onClick={() => navigate('/founders')}
+            className="text-base md:text-lg px-6 md:px-8 py-4 md:py-5"
+          >
+            Ver propuesta completa →
           </Button>
         </motion.div>
       </div>

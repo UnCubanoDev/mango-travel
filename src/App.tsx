@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Routes, Route } from 'react-router-dom'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useLenis } from '@/hooks/useLenis'
@@ -13,13 +14,16 @@ import Growth from '@/sections/Growth'
 import Alliance from '@/sections/Alliance'
 import Future from '@/sections/Future'
 import Cta from '@/sections/Cta'
+import FoundersPage from '@/pages/FoundersPage'
+import MockupsPage from '@/pages/MockupsPage'
 
 gsap.registerPlugin(ScrollTrigger)
 
-export default function App() {
-  useLenis()
+function MainPage() {
+  const lenisRef = useLenis()
 
   useEffect(() => {
+    lenisRef.current?.scrollTo(0, { immediate: true })
     ScrollTrigger.refresh()
   }, [])
 
@@ -39,5 +43,15 @@ export default function App() {
       </main>
       <Footer />
     </div>
+  )
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<MainPage />} />
+      <Route path="/founders" element={<FoundersPage />} />
+      <Route path="/mockups" element={<MockupsPage />} />
+    </Routes>
   )
 }
